@@ -1,0 +1,17 @@
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+
+imageio
+
+tensorflow
+torch
+scikit-learn
+
+statsmodels
+
+tqdm
+
+POT
