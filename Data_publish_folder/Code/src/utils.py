@@ -1,6 +1,8 @@
 from sklearn.metrics import r2_score
 from sklearn.metrics.pairwise import cosine_similarity
-import ot
+# NOTE: `ot` (POT, Python Optimal Transport) is imported lazily inside the only
+# function that needs it (distance_between_rec / calc_EMD). This lets the rest of
+# this module — and the Fig3-5 notebook — import and run without POT installed.
 import math
 import numpy as np
 import seaborn as sns
@@ -183,6 +185,7 @@ def distance_between_rec(x1, x2, blur=0.01, p=2, C=None, check_empty=True):
 
     # Compute the optimal transport plan using the rescaled cost matrix
     try:
+        import ot  # POT — only required for the EMD/transport-distance metric
         transport_distance = ot.emd2(x1, x2, scaled_C)
         return transport_distance
     except Exception as e:
